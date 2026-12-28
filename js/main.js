@@ -142,7 +142,7 @@ addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || agarre) 
 
 /* ---------- cámara y scroll ---------- */
 let e1 = 0, ancho = 1, alto = 1, movil = false; const suave = t => t * t * (3 - 2 * t), mez = (a, b, t) => a + (b - a) * t;
-function medir() { ancho = lienzo.clientWidth; alto = lienzo.clientHeight; movil = ancho < 760; const dpr = Math.min(devicePixelRatio, movil ? 1.75 : 2); rend.setPixelRatio(dpr); rend.setSize(ancho, alto, false); U.uRes.value.set(ancho * dpr, alto * dpr); cam.aspect = ancho / alto; cam.updateProjectionMatrix(); }
+function medir() { ancho = lienzo.clientWidth; alto = lienzo.clientHeight; movil = ancho < alto; const dpr = Math.min(devicePixelRatio, Math.min(ancho, alto) < 760 ? 1.75 : 2); rend.setPixelRatio(dpr); rend.setSize(ancho, alto, false); U.uRes.value.set(ancho * dpr, alto * dpr); cam.aspect = ancho / alto; cam.updateProjectionMatrix(); }
 addEventListener('resize', medir); medir(); gsap.registerPlugin(ScrollTrigger);
 const lenis = quieto ? null : new Lenis({ lerp: .11 }); if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 ScrollTrigger.create({ trigger: '.pista', start: 'top top', end: 'bottom bottom', onUpdate: s => { e1 = Math.min(1, s.progress / .8); document.body.dataset.paso = e1 > .55 ? 'cuerpo' : 'cara'; }, onRefresh: s => { e1 = Math.min(1, s.progress / .8); document.body.dataset.paso = e1 > .55 ? 'cuerpo' : 'cara'; } });
