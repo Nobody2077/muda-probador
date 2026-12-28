@@ -38,10 +38,12 @@ fieldset{border:0;padding:0;min-width:0}legend{font-size:15px;font-weight:650;pa
 [data-paso=cara] .taller,[data-paso=cuerpo] .saludo{opacity:0;visibility:hidden}
 [data-paso=cuerpo] .saludo{transform:translateY(-30px)}[data-paso=cara] .arriba{transform:translateX(-30px)}[data-paso=cara] .abajo{transform:translateX(30px)}
 @media(hover:hover){.lista label:hover span{border-color:currentColor}.telas label:hover span{transform:translateY(-6px)}#empezar:hover,.pedir:hover{transform:translateY(-3px)}}
-@media(max-width:760px){
+@media(max-width:760px),(orientation:portrait){
  .saludo{left:0;right:0;width:auto;bottom:0;padding:30px var(--m) calc(20px + env(safe-area-inset-bottom));background:var(--pared);--z:16px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 100% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 100% repeat-x}h1{font-size:clamp(40px,12vw,56px)}.saludo p{margin:10px 0 16px;font-size:17px}#empezar{width:100%}
  .lista{top:auto;bottom:calc(206px + env(safe-area-inset-bottom))}.lista span{font-size:21px;line-height:1.25;padding:5px 0 3px;border-width:2px}legend{margin-bottom:2px}
  .mesa{display:block;bottom:calc(16px + env(safe-area-inset-bottom))}.telas div{justify-content:space-between}.telas span{width:46px;height:46px}.telas legend{margin-bottom:12px}
- .acciones{margin-top:12px;gap:18px;justify-content:space-between}.acciones button{font-size:15px}.pedir{padding:15px 18px}
+ .acciones{margin-top:14px;gap:12px;justify-content:space-between}.acciones button{font-size:clamp(13.5px,3.9vw,18px);white-space:nowrap}.pedir{padding:15px clamp(13px,4vw,28px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+@media(min-width:600px) and (orientation:portrait){.lista span{font-size:30px}.telas div{justify-content:flex-start;gap:16px}.telas span{width:64px;height:64px}.lista{bottom:250px}#empezar{width:auto;padding-inline:60px}}
+@media(max-height:480px) and (orientation:landscape){h1{font-size:40px}.saludo p{margin:8px 0 12px;font-size:16px}#empezar,.pedir{padding:12px 20px}.lista span{font-size:20px}.arriba{top:18%}.abajo{top:18%}.telas span{width:40px;height:40px}.acciones{gap:16px}}
