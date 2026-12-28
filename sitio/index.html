@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUDA · Arma tu muda de ropa</title>
+<meta name="description" content="Elige la tela, la prenda de arriba y la de abajo, y míralas puestas en 3D antes de pedir.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFB800">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M10 4l6 3 6-3 8 6-4 6-3-2v14H9V14l-3 2-4-6z' fill='%23E3280F'/></svg>">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script>
+</head>
+<body data-paso="cara">
+<header class="tope"><a href="#inicio" class="marca">Muda</a><button type="button" id="pedidoTop">Pedir</button></header>
+<main>
+<section class="pista" id="inicio">
+  <div class="fijo">
+    <canvas id="lienzo" aria-label="Persona en 3D que lleva la ropa elegida. Arrástrala para girarla."></canvas>
+    <div class="saludo">
+      <h1>Vístelo tú.</h1>
+      <p>Cambia la tela y las prendas. Lo que elijas se lo pone al momento.</p>
+      <button type="button" id="empezar">Vestirlo</button>
+    </div>
+    <form class="taller" id="taller">
+      <fieldset class="lista arriba"><legend>Arriba</legend><div id="arriba"></div></fieldset>
+      <fieldset class="lista abajo"><legend>Abajo</legend><div id="abajo"></div></fieldset>
+      <div class="mesa">
+        <fieldset class="telas"><legend>Tela <b id="nombreTela"></b></legend><div id="telas"></div></fieldset>
+        <div class="acciones"><button type="button" id="azar">Otra muda</button><button type="button" id="vuelta">Dar la vuelta</button><button type="submit" class="pedir">Pedir esta muda</button></div>
+      </div>
+    </form>
+    <p class="carga" id="carga" role="status">Planchando la ropa…</p>
+  </div>
+</section>
+</main>
+<script src="js/vendor/gsap.min.js"></script><script src="js/vendor/ScrollTrigger.min.js"></script><script src="js/vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
